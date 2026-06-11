@@ -1,0 +1,187 @@
+{
+  "_version": "1.85.0",
+  "sap.app": {
+    "id": "purchdocs",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.25.0",
+      "toolsId": "ef104b01-66e2-4bbb-be55-257ef4a1889c"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/materialshop/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "purchsem-create": {
+          "semanticObject": "purchsem",
+          "action": "create",
+          "title": "{{purchsem-create.flpTitle}}",
+          "subTitle": "{{purchsem-create.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.148.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "purchdocs.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "PurchDocsList",
+          "target": "PurchDocsList"
+        },
+        {
+          "pattern": "PurchDocs({key}):?query:",
+          "name": "PurchDocsObjectPage",
+          "target": "PurchDocsObjectPage"
+        },
+        {
+          "pattern": "PurchDocs({key})/Items({key2}):?query:",
+          "name": "PurchDocItemsObjectPage",
+          "target": "PurchDocItemsObjectPage"
+        }
+      ],
+      "targets": {
+        "PurchDocsList": {
+          "type": "Component",
+          "id": "PurchDocsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/PurchDocs",
+              "variantManagement": "Page",
+              "navigation": {
+                "PurchDocs": {
+                  "detail": {
+                    "route": "PurchDocsObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "PurchDocsObjectPage": {
+          "type": "Component",
+          "id": "PurchDocsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/PurchDocs",
+              "navigation": {
+                "Items": {
+                  "detail": {
+                    "route": "PurchDocItemsObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "PurchDocItemsObjectPage": {
+          "type": "Component",
+          "id": "PurchDocItemsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/PurchDocs/Items"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "mymat.service"
+  }
+}

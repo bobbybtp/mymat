@@ -1,0 +1,103 @@
+{
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.MaterialViewer",
+      "description": "MaterialViewer"
+    },
+    {
+      "name": "$XSAPPNAME.MaterialManager",
+      "description": "MaterialManager"
+    },
+    {
+      "name": "$XSAPPNAME.PlantViewer",
+      "description": "PlantViewer"
+    },
+    {
+      "name": "$XSAPPNAME.PlantManager",
+      "description": "PlantManager"
+    },
+    {
+      "name": "$XSAPPNAME.PurchDocsViewer",
+      "description": "PurchDocsViewer"
+    },
+    {
+      "name": "$XSAPPNAME.PurchDocsManager",
+      "description": "PurchDocsManager"
+    },
+    {
+      "name": "$XSAPPNAME.PurchDocItemsViewer",
+      "description": "PurchDocItemsViewer"
+    },
+    {
+      "name": "$XSAPPNAME.PurchDocItemsManager",
+      "description": "PurchDocItemsManager"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "MaterialViewer",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.MaterialViewer"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "MaterialManager",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.MaterialManager"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "PlantViewer",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.PlantViewer"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "PlantManager",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.PlantManager"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "PurchDocsViewer",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.PurchDocsViewer"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "PurchDocsManager",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.PurchDocsManager"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "PurchDocItemsViewer",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.PurchDocItemsViewer"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "PurchDocItemsManager",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.PurchDocItemsManager"
+      ],
+      "attribute-references": []
+    }
+  ]
+}

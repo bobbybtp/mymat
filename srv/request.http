@@ -1,0 +1,278 @@
+
+
+@baseUrl = http://localhost:4004/materialshop
+@manager = material-manager:pass
+@viewer = material-viewer:pass
+
+
+### ============================================================
+### MATERIALS
+### ============================================================
+
+### 1. GET All Materials (as Viewer - should succeed)
+GET {{baseUrl}}/Materials
+Authorization: Basic {{viewer}}
+
+### 2. GET Single Material
+GET {{baseUrl}}/Materials(100)
+Authorization: Basic {{manager}}
+
+### 3. GET Materials with expand Plant
+GET {{baseUrl}}/Materials?$expand=plant
+Authorization: Basic {{viewer}}
+
+### 4. GET Materials with filter
+GET {{baseUrl}}/Materials?$filter=Quantity gt 500
+Authorization: Basic {{viewer}}
+
+### 5. GET Materials with select
+GET {{baseUrl}}/Materials?$select=MaterialNumber,Materialdescription,Price
+Authorization: Basic {{viewer}}
+
+### 6. CREATE Material (as Manager - should succeed)
+POST {{baseUrl}}/Materials
+Content-Type: application/json
+
+{
+  "MaterialNumber": 200,
+  "Materialdescription": "New Test Material",
+  "Quantity": 12,
+  "Price": 55,
+  "plant_plantID": "1000"
+}
+
+### 7. CREATE Material (as Viewer - should return 403 Forbidden)
+POST {{baseUrl}}/Materials
+Authorization: Basic {{viewer}}
+Content-Type: application/json
+
+{
+  "MaterialNumber": 201,
+  "Materialdescription": "Unauthorized Material",
+  "Quantity": 10,
+  "Price": 5.00,
+  "plant_plantID": "2000"
+}
+
+### 8. UPDATE Material (as Manager)
+PATCH {{baseUrl}}/Materials(200)
+Authorization: Basic {{manager}}
+Content-Type: application/json
+
+{
+  "Quantity": 250,
+  "Price": 60.00
+}
+
+### 9. DELETE Material (as Manager)
+DELETE {{baseUrl}}/Materials(200)
+Authorization: Basic {{manager}}
+
+### 10. CREATE Material - Validation: Negative Quantity (should return 400)
+POST {{baseUrl}}/Materials
+Authorization: Basic {{manager}}
+Content-Type: application/json
+
+{
+  "MaterialNumber": 300,
+  "Materialdescription": "Bad Material",
+  "Quantity": -5,
+  "Price": 10.00
+}
+
+### 11. CREATE Material - Validation: Duplicate (should return 409)
+POST {{baseUrl}}/Materials
+Authorization: Basic {{manager}}
+Content-Type: application/json
+
+{
+  "MaterialNumber": 100,
+  "Materialdescription": "Duplicate",
+  "Quantity": 1,
+  "Price": 1.00
+}
+
+
+### ============================================================
+### PLANTS
+### ============================================================
+
+### 12. GET All Plants
+GET {{baseUrl}}/Plants
+Authorization: Basic {{viewer}}
+
+### 13. GET Single Plant with Materials
+GET {{baseUrl}}/Plants('1000')?$expand=materials
+Authorization: Basic {{viewer}}
+
+### 14. CREATE Plant (as Manager)
+POST {{baseUrl}}/Plants
+Content-Type: application/json
+
+{
+  "plantID": "1000",
+  "Maintenancestatus": "ACTV",
+  "MRPType": "PD",
+  "ProcurementType": "External"
+}
+
+### 15. CREATE Plant (as Viewer - should return 403)
+POST {{baseUrl}}/Plants
+Authorization: Basic {{viewer}}
+Content-Type: application/json
+
+{
+  "plantID": "6000",
+  "Maintenancestatus": "ACTV",
+  "MRPType": "VB",
+  "ProcurementType": "Internal"
+}
+
+### 16. UPDATE Plant
+PATCH {{baseUrl}}/Plants('5000')
+Authorization: Basic {{manager}}
+Content-Type: application/json
+
+{
+  "Maintenancestatus": "INAC",
+  "ProcurementType": "Both"
+}
+
+### 17. DELETE Plant (no associated materials - should succeed)
+DELETE {{baseUrl}}/Plants('5000')
+Authorization: Basic {{manager}}
+
+### 18. DELETE Plant (has materials - should return 400)
+DELETE {{baseUrl}}/Plants('1000')
+Authorization: Basic {{manager}}
+
+
+### ============================================================
+### PURCHASE DOCUMENTS
+### ============================================================
+
+### 19. GET All PurchDocs
+GET {{baseUrl}}/PurchDocs
+Authorization: Basic {{viewer}}
+
+### 20. GET PurchDoc with Items expanded
+GET {{baseUrl}}/PurchDocs(5000)?$expand=Items
+Authorization: Basic {{viewer}}
+
+### 21. CREATE PurchDoc with Items (deep insert)
+POST {{baseUrl}}/PurchDocs
+Content-Type: application/json
+
+{
+  "PurchDocNum": 6000,
+  "companycode": "MB03",
+  "totalamount": 0,
+  "Items": [
+    {
+      "PurchDocNum": 6000,
+      "purdocitem": 10,
+      "material_MaterialNumber": 200,
+      "amount": 5,
+      "netAmount": 227.50
+    },
+    {
+      "PurchDocNum": 6000,
+      "purdocitem": 20,
+      "material_MaterialNumber": 200,
+      "amount": 10,
+      "netAmount": 320.00
+    }
+  ]
+}
+
+### 22. CREATE PurchDoc (as Viewer - should return 403)
+POST {{baseUrl}}/PurchDocs
+Authorization: Basic {{viewer}}
+Content-Type: application/json
+
+{
+  "PurchDocNum": 7000,
+  "companycode": "MB04",
+  "totalamount": 0
+}
+
+### 23. UPDATE PurchDoc
+PATCH {{baseUrl}}/PurchDocs(6000)
+Authorization: Basic {{manager}}
+Content-Type: application/json
+
+{
+  "companycode": "MB05"
+}
+
+### 24. DELETE PurchDoc (cascades items)
+DELETE {{baseUrl}}/PurchDocs(6000)
+Authorization: Basic {{manager}}
+
+
+### ============================================================
+### PURCHASE DOCUMENT ITEMS
+### ============================================================
+
+### 25. GET All PurchDocItems
+GET {{baseUrl}}/PurchDocItems
+Authorization: Basic {{viewer}}
+
+### 26. GET PurchDocItems for a specific document
+GET {{baseUrl}}/PurchDocItems?$filter=parent_PurchDocNum eq 5000
+Authorization: Basic {{viewer}}
+
+### 27. CREATE PurchDocItem
+POST {{baseUrl}}/PurchDocItems
+Authorization: Basic {{manager}}
+Content-Type: application/json
+
+{
+  "PurchDocNum": 5001,
+  "purdocitem": 20,
+  "parent_PurchDocNum": 5001,
+  "material_MaterialNumber": 105,
+  "amount": 100,
+  "netAmount": 120.00
+}
+
+### 28. UPDATE PurchDocItem
+PATCH {{baseUrl}}/PurchDocItems(PurchDocNum=5001,purdocitem=20)
+Authorization: Basic {{manager}}
+Content-Type: application/json
+
+{
+  "amount": 200,
+  "netAmount": 240.00
+}
+
+### 29. DELETE PurchDocItem
+DELETE {{baseUrl}}/PurchDocItems(PurchDocNum=5001,purdocitem=20)
+Authorization: Basic {{manager}}
+
+### 30. CREATE PurchDocItem - Validation: Invalid Material (should return 404)
+POST {{baseUrl}}/PurchDocItems
+Authorization: Basic {{manager}}
+Content-Type: application/json
+
+{
+  "PurchDocNum": 5000,
+  "purdocitem": 99,
+  "parent_PurchDocNum": 5000,
+  "material_MaterialNumber": 99999,
+  "amount": 1,
+  "netAmount": 10.00
+}
+
+
+### ============================================================
+### METADATA & SERVICE ROOT
+### ============================================================
+
+### 31. Service Root
+GET {{baseUrl}}
+Authorization: Basic {{viewer}}
+
+### 32. OData Metadata
+GET {{baseUrl}}/$metadata
+Authorization: Basic {{viewer}}
